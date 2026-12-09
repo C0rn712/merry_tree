@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: merry-tree
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: XMAS_DATA_DIR
+        value: /data
+      - key: SEED_DEMO
+        value: "1"
+    disk:
+      name: merry-tree-data
+      mountPath: /data
+      sizeGB: 1
